@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Fake Voice Detector — AI Cybersecurity</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="scrollToTop()">Deep<span>Fake</span> Voice Detector</div>
+  <div class="nav-links">
+    <a onclick="scrollToTop()">Home</a>
+    <a onclick="openAbout()">About</a>
+    <a onclick="openHelp()">Help</a>
+    <a class="nav-login" onclick="openLogin()">Login</a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="scrollToTop();closeMenu()">Home</a>
+  <a onclick="openAbout();closeMenu()">About</a>
+  <a onclick="openHelp();closeMenu()">Help</a>
+  <a onclick="openLogin();closeMenu()">Login</a>
+</div>
+
+<!-- THEME BUTTON -->
+<button id="theme-btn" onclick="toggleTheme()" title="Switch Theme">🌙</button>
+
+<!-- ===================== ABOUT POPUP ===================== -->
+<div class="overlay" id="aboutOverlay">
+  <div class="popup" id="aboutPopup">
+    <div class="popup-close" onclick="closePopup('aboutOverlay','aboutPopup')">✕</div>
+    <div class="popup-title">About Our AI Voice Detection System</div>
+    <p class="popup-subtitle">Advanced deepfake audio analysis powered by neural intelligence</p>
+    <div class="about-content">
+      <p>Our platform uses state-of-the-art AI to detect fake AI-generated voices and deepfake audio. We analyze voice frequencies, speech patterns, and spectral signatures to determine authenticity with precision.</p>
+      <div class="about-features">
+        <span class="feat-tag">Voice Authenticity Analysis</span>
+        <span class="feat-tag">AI Speech Detection</span>
+        <span class="feat-tag">Real vs Fake Prediction</span>
+        <span class="feat-tag">Secure Voice Scanning</span>
+        <span class="feat-tag">Neural Pattern Matching</span>
+      </div>
+    </div>
+    <div class="popup-subtitle" style="margin-top:1rem">— Meet The Team —</div>
+    <div class="h-scroll-wrap" id="teamScrollWrap">
+      <div class="h-scroll-track" id="teamTrack">
+        <div class="team-card">
+          <span class="member-num">01</span>
+          <div class="member-name">Sachin</div>
+          <div class="member-role">⚡ Frontend Developer</div>
+          <p class="member-desc">Sachin crafted the futuristic frontend architecture and interactive user interface of the platform. He focused on responsive design, smooth user experience, advanced animations, modern AI aesthetics, and premium cybersecurity-inspired visuals.</p>
+        </div>
+        <div class="team-card">
+          <span class="member-num">02</span>
+          <div class="member-name">Pratyush</div>
+          <div class="member-role">🔧 Backend Developer</div>
+          <p class="member-desc">Pratyush developed the backend intelligence and server-side systems responsible for AI voice analysis, deepfake detection processing, secure API handling, and real-time audio evaluation with high precision.</p>
+        </div>
+        <div class="team-card">
+          <span class="member-num">03</span>
+          <div class="member-name">Rohit</div>
+          <div class="member-role">🔗 Full Stack Integration</div>
+          <p class="member-desc">Rohit managed the integration between frontend and backend systems, ensuring smooth communication between audio uploads, AI analysis pipelines, and real-time result rendering for seamless user experience.</p>
+        </div>
+        <div class="team-card">
+          <span class="member-num">04</span>
+          <div class="member-name">Roshni</div>
+          <div class="member-role">🗄️ Database Management</div>
+          <p class="member-desc">Roshni designed and managed the secure database systems responsible for user authentication, audio data storage, analysis history management, and optimized system performance at scale.</p>
+        </div>
+      </div>
+    </div>
+    <div class="h-scroll-nav">
+      <button class="h-nav-btn" onclick="teamScroll(-1)">‹</button>
+      <button class="h-nav-btn" onclick="teamScroll(1)">›</button>
+    </div>
+    <div class="h-nav-dots" id="teamDots"></div>
+  </div>
+</div>
+
+<!-- ===================== HELP POPUP ===================== -->
+<div class="overlay" id="helpOverlay">
+  <div class="popup" id="helpPopup">
+    <div class="popup-close" onclick="closePopup('helpOverlay','helpPopup')">✕</div>
+    <div class="popup-title">How To Use</div>
+    <p class="popup-subtitle">Follow these steps to detect deepfake voices instantly</p>
+    <div class="h-scroll-wrap" id="helpScrollWrap">
+      <div class="h-scroll-track" id="helpTrack">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <span class="step-icon">📁</span>
+          <div class="step-title">Upload Audio</div>
+          <p class="step-desc">Upload your voice or audio file. We support MP3, WAV, and M4A formats. Drag & drop or browse your files.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <span class="step-icon">▶️</span>
+          <div class="step-title">Click Analyze</div>
+          <p class="step-desc">Press the Analyze Audio button to initiate our AI scanning process. The system will begin deep voice analysis immediately.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <span class="step-icon">🧠</span>
+          <div class="step-title">AI Processing</div>
+          <p class="step-desc">Our neural network scans voice frequencies, speech patterns, and synthetic audio artifacts with cutting-edge AI models.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">04</span>
+          <span class="step-icon">📊</span>
+          <div class="step-title">Get Results</div>
+          <p class="step-desc">The system predicts whether the voice is real or AI-generated with a detailed probability score and confidence rating.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">05</span>
+          <span class="step-icon">🚨</span>
+          <div class="step-title">Warning System</div>
+          <p class="step-desc">If the fake probability exceeds 60%, a red warning animation activates with a flashing border and alert notification.</p>
+        </div>
+      </div>
+    </div>
+    <div class="h-scroll-nav">
+      <button class="h-nav-btn" onclick="helpScroll(-1)">‹</button>
+      <button class="h-nav-btn" onclick="helpScroll(1)">›</button>
+    </div>
+    <div class="h-nav-dots" id="helpDots"></div>
+  </div>
+</div>
+
+<!-- ===================== LOGIN POPUP ===================== -->
+<div class="overlay" id="loginOverlay">
+  <div class="popup login-popup" id="loginPopup">
+    <div class="popup-close" onclick="closePopup('loginOverlay','loginPopup')">✕</div>
+    <div class="popup-title">Secure Login</div>
+    <p class="popup-subtitle">Access your AI voice analysis dashboard</p>
+    <div class="login-form">
+      <div class="input-group">
+        <input type="text" placeholder="Username or Email" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <input type="password" placeholder="Password" autocomplete="off">
+      </div>
+      <div class="forgot">Forgot Password?</div>
+      <button class="login-btn-main">LOGIN</button>
+      <div class="divider"><span>OR CONTINUE WITH</span></div>
+      <div class="social-btns">
+        <button class="social-btn">🔵 Google</button>
+        <button class="social-btn">📘 Facebook</button>
+        <button class="social-btn">🐦 Twitter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MAIN CONTENT ===================== -->
+<main>
+  <section class="hero-section" id="hero">
+    <div class="hero-badge">🛡️ AI-Powered Security System — v2.0</div>
+    <h1>Deep Fake Voice Detector</h1>
+    <p class="hero-sub">Detect synthetic, AI-generated voices in real time using advanced neural pattern analysis and voice frequency scanning technology.</p>
+  </section>
+
+  <!-- UPLOAD -->
+  <div class="upload-section">
+    <div class="upload-box" id="uploadBox" onclick="triggerFileInput()" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+      <span class="upload-icon">🎙️</span>
+      <h3>Drag & Drop Audio File</h3>
+      <p>or click to browse your files</p>
+      <button class="upload-btn" onclick="event.stopPropagation()">Browse Audio</button>
+      <p class="formats">Supported: MP3 · WAV · M4A</p>
+    </div>
+    <div class="file-preview" id="filePreview">
+      <span>🎵</span>
+      <span id="fileName">audio_file.mp3</span>
+      <span class="remove-file" onclick="removeFile()">✕</span>
+    </div>
+    <input type="file" id="file-input" accept=".mp3,.wav,.m4a,audio/*" onchange="handleFile(this)">
+  </div>
+
+  <!-- ANALYZE BUTTON -->
+  <div class="analyze-wrap">
+    <button id="analyze-btn" onclick="startAnalysis()">
+      <div class="btn-pulse"></div>
+      🔍 Analyze Audio
+    </button>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading-section" id="loadingSection">
+    <div class="loading-spinner"></div>
+    <div class="loading-msg" id="loadingMsg">Initializing AI analysis...</div>
+    <div class="loading-steps">
+      <div class="load-step" id="step1">Voice Frequencies</div>
+      <div class="load-step" id="step2">AI Patterns</div>
+      <div class="load-step" id="step3">Synthetic Artifacts</div>
+      <div class="load-step" id="step4">Neural Analysis</div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-section">
+    <div class="result-main-card" id="resultCard">
+      <div class="result-status" id="resultStatus"></div>
+
+      <div class="result-grid">
+        <div class="result-metric">
+          <span class="metric-label">Fake Probability</span>
+          <div class="metric-val fake-color" id="fakeVal">0%</div>
+        </div>
+        <div class="result-metric">
+          <span class="metric-label">Real Probability</span>
+          <div class="metric-val real-color" id="realVal">0%</div>
+        </div>
+        <div class="result-metric">
+          <span class="metric-label">AI Confidence</span>
+          <div class="metric-val neon-color" id="confVal">0%</div>
+        </div>
+        <div class="result-metric">
+          <span class="metric-label">Risk Level</span>
+          <div class="metric-val" id="riskVal" style="font-size:1.5rem">—</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="prog-label"><span>Synthetic Voice Index</span><span id="progFakePct">0%</span></div>
+        <div class="prog-bar-outer"><div class="prog-bar-inner prog-fake" id="progFake"></div></div>
+      </div>
+      <div class="progress-container">
+        <div class="prog-label"><span>Authentic Voice Index</span><span id="progRealPct">0%</span></div>
+        <div class="prog-bar-outer"><div class="prog-bar-inner prog-real" id="progReal"></div></div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-section">
+        <div class="timeline-title">📡 Processing Timeline</div>
+        <div class="timeline" id="timeline">
+          <div class="tl-step" id="tl1"><div class="tl-dot">✓</div><div class="tl-label">Upload</div></div>
+          <div class="tl-step" id="tl2"><div class="tl-dot">✓</div><div class="tl-label">Freq Scan</div></div>
+          <div class="tl-step" id="tl3"><div class="tl-dot">✓</div><div class="tl-label">AI Detect</div></div>
+          <div class="tl-step" id="tl4"><div class="tl-dot">✓</div><div class="tl-label">Neural</div></div>
+          <div class="tl-step" id="tl5"><div class="tl-dot">✓</div><div class="tl-label">Verified</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Waveform -->
+    <div class="waveform-section glass" style="padding:1.5rem;margin-top:1.5rem">
+      <div class="wave-title">🌊 AI Voice Waveform Analysis</div>
+      <div class="waveform" id="waveform"></div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" style="margin-top:1.5rem">
+      <div class="stat-card"><p>98.7% Detection Accuracy</p><span>Neural Model v4.2</span></div>
+      <div class="stat-card"><p>Neural Scan Active</p><span>Real-Time Processing</span></div>
+      <div class="stat-card"><p>Real-Time AI Analysis</p><span>Latency &lt; 200ms</span></div>
+      <div class="stat-card"><p>Voice Pattern Matching</p><span>12.4M Voice Samples</span></div>
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
